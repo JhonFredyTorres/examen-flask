@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Error {{ codigo }}{% endblock %}
+{% block header %}
+<h1>⚠️ Error {{ codigo }}</h1>
+<p>Algo salió mal</p>
+{% endblock %}
+{% block content %}
+<div class="card" style="text-align:center;">
+    <h2 style="font-size:4rem; color:#e74c3c; margin-bottom:8px;">{{ codigo }}</h2>
+    <p class="subtitulo" style="font-size:1rem;">{{ mensaje }}</p>
+    <br>
+    <a href="{{ url_for('index') }}" class="btn btn-ej1">← Volver al inicio</a>
+</div>
+{% endblock %}

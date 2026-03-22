@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Ejercicio 1 — Pintura{% endblock %}
+{% block header %}
+<h1>🎨 Ejercicio 1</h1>
+<p>Cálculo de precio con descuento por edad</p>
+{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Compra de Pintura</h2>
+    <p class="subtitulo">Precio por tarro: $9.000 | Descuentos: 15% (18-30 años) / 25% (mayor de 30)</p>
+
+    <form method="POST" action="/ejercicio1">
+
+        <p class="seccion-titulo">Datos del cliente</p>
+
+        <div class="form-grupo">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej: Carlos Pérez" required>
+        </div>
+
+        <div class="form-grupo">
+            <label for="edad">Edad</label>
+            <input type="number" id="edad" name="edad" min="1" max="120" placeholder="Ej: 32" required>
+        </div>
+
+        <div class="form-grupo">
+            <label for="cantidad">Cantidad de tarros</label>
+            <input type="number" id="cantidad" name="cantidad" min="1" placeholder="Ej: 5" required>
+        </div>
+
+        <button type="submit" class="btn btn-enviar">Calcular precio →</button>
+    </form>
+
+    {# Resultado solo se muestra después de enviar #}
+    {% if resultado %}
+    <div class="resultado-box">
+        <h3>📋 Resultado</h3>
+        <p class="dato">Cliente: <span>{{ resultado.nombre }}</span></p>
+        <p class="dato">Total sin descuento: <span>${{ "{:,.0f}".format(resultado.total_sin_descuento) }}</span></p>
+        {% if resultado.porcentaje > 0 %}
+        <p class="dato">Descuento aplicado: <span>{{ resultado.porcentaje }}% (-${{ "{:,.0f}".format(resultado.descuento) }})</span></p>
+        {% else %}
+        <p class="dato">Descuento: <span>Sin descuento</span></p>
+        {% endif %}
+        <p class="dato">Total a pagar: <span>${{ "{:,.0f}".format(resultado.total_con_descuento) }}</span></p>
+    </div>
+    {% endif %}
+
+    <a href="{{ url_for('index') }}" class="btn btn-volver">← Volver al menú</a>
+</div>
+{% endblock %}

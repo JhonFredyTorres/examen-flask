@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Menú Principal{% endblock %}
+{% block header %}
+<h1>🐍 Aplicación Flask</h1>
+<p>Examen Final — Python & Flask</p>
+{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Menú Principal</h2>
+    <p class="subtitulo">Selecciona un ejercicio para continuar</p>
+    <div class="menu-botones">
+        <a href="{{ url_for('ejercicio1') }}" class="btn btn-ej1">
+            🎨 Ejercicio 1 — Cálculo de Pintura
+        </a>
+        <a href="{{ url_for('ejercicio2') }}" class="btn btn-ej2">
+            🔐 Ejercicio 2 — Inicio de Sesión
+        </a>
+    </div>
+</div>
+{% endblock %}

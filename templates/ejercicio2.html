@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Ejercicio 2 — Login{% endblock %}
+{% block header %}
+<h1>🔐 Ejercicio 2</h1>
+<p>Inicio de sesión de usuarios</p>
+{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Iniciar Sesión</h2>
+    <p class="subtitulo">Ingresa tu usuario y contraseña</p>
+
+    <form method="POST" action="/ejercicio2">
+
+        <div class="form-grupo">
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" name="usuario" placeholder="Ej: juan" required>
+        </div>
+
+        <div class="form-grupo">
+            <label for="contrasena">Contraseña</label>
+            <input type="password" id="contrasena" name="contrasena" placeholder="••••••" required>
+        </div>
+
+        <button type="submit" class="btn btn-enviar btn-ej2">Ingresar →</button>
+    </form>
+
+    {% if resultado %}
+        {% if resultado.exito %}
+        <div class="resultado-box resultado-exito">
+            <p class="msg-exito">✅ {{ resultado.mensaje }}</p>
+        </div>
+        {% else %}
+        <div class="resultado-box resultado-error">
+            <p class="msg-error">❌ {{ resultado.mensaje }}</p>
+        </div>
+        {% endif %}
+    {% endif %}
+
+    <a href="{{ url_for('index') }}" class="btn btn-volver">← Volver al menú</a>
+</div>
+{% endblock %}
